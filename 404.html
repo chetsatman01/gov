@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 - Page Not Found</title>
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #0d0d1a;
+      --card: #14142b;
+      --accent: #6c63ff;
+      --accent2: #ff6584;
+      --text: #e0e0f0;
+      --muted: #7a7a9d;
+      --glow: rgba(108, 99, 255, 0.45);
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* ── Animated star background ── */
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .star {
+      position: absolute;
+      border-radius: 50%;
+      background: #fff;
+      animation: twinkle var(--dur, 3s) infinite ease-in-out;
+      opacity: 0;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0; transform: scale(0.6); }
+      50%       { opacity: var(--op, 0.8); transform: scale(1); }
+    }
+
+    /* ── Card ── */
+    .container {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 3rem 2.5rem;
+      background: var(--card);
+      border-radius: 24px;
+      border: 1px solid rgba(108, 99, 255, 0.25);
+      box-shadow: 0 0 60px var(--glow), 0 20px 60px rgba(0,0,0,0.5);
+      max-width: 560px;
+      width: 90%;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Giant 404 ── */
+    .error-code {
+      font-size: clamp(6rem, 20vw, 10rem);
+      font-weight: 900;
+      line-height: 1;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 18px var(--glow));
+      animation: pulse 3s ease-in-out infinite;
+      user-select: none;
+    }
+
+    @keyframes pulse {
+      0%, 100% { filter: drop-shadow(0 0 18px var(--glow)); }
+      50%       { filter: drop-shadow(0 0 36px rgba(255, 101, 132, 0.5)); }
+    }
+
+    /* ── SVG Astronaut / Lost Icon ── */
+    .astronaut {
+      width: 120px;
+      height: 120px;
+      margin: 1.2rem auto;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50%       { transform: translateY(-14px) rotate(3deg); }
+    }
+
+    /* ── Text ── */
+    h1 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.03em;
+    }
+
+    p {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 2rem;
+    }
+
+    /* ── Buttons ── */
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.75rem 1.75rem;
+      border-radius: 50px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #857cff);
+      color: #fff;
+      box-shadow: 0 4px 24px var(--glow);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 32px var(--glow);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--accent);
+      border: 2px solid var(--accent);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(108, 99, 255, 0.12);
+      transform: translateY(-3px);
+    }
+
+    /* ── Countdown ── */
+    .redirect-note {
+      margin-top: 1.8rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    #countdown {
+      color: var(--accent2);
+      font-weight: 700;
+    }
+
+    /* ── Progress bar ── */
+    .progress-bar {
+      height: 3px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 3px;
+      overflow: hidden;
+      margin-top: 0.6rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      transform-origin: left;
+      transform: scaleX(1);
+      transition: transform linear;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Star field -->
+  <div class="stars" id="stars"></div>
+
+  <!-- Main card -->
+  <div class="container">
+
+    <div class="error-code">404</div>
+
+    <!-- Floating astronaut SVG -->
+    <svg class="astronaut" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <!-- Helmet -->
+      <circle cx="100" cy="72" r="44" fill="#2a2a4a" stroke="#6c63ff" stroke-width="3"/>
+      <circle cx="100" cy="72" r="30" fill="#1a1a35" opacity="0.9"/>
+      <!-- Visor shine -->
+      <ellipse cx="90" cy="62" rx="8" ry="5" fill="white" opacity="0.15" transform="rotate(-20 90 62)"/>
+      <!-- Body -->
+      <rect x="66" y="112" width="68" height="56" rx="18" fill="#2a2a4a" stroke="#6c63ff" stroke-width="2.5"/>
+      <!-- Arms -->
+      <rect x="34" y="116" width="32" height="20" rx="10" fill="#2a2a4a" stroke="#6c63ff" stroke-width="2"/>
+      <rect x="134" y="116" width="32" height="20" rx="10" fill="#2a2a4a" stroke="#6c63ff" stroke-width="2"/>
+      <!-- Legs -->
+      <rect x="74" y="164" width="22" height="28" rx="11" fill="#2a2a4a" stroke="#6c63ff" stroke-width="2"/>
+      <rect x="104" y="164" width="22" height="28" rx="11" fill="#2a2a4a" stroke="#6c63ff" stroke-width="2"/>
+      <!-- Chest panel -->
+      <rect x="83" y="126" width="34" height="28" rx="6" fill="#14142b" stroke="#6c63ff" stroke-width="1.5"/>
+      <circle cx="93" cy="136" r="4" fill="#ff6584"/>
+      <circle cx="107" cy="136" r="4" fill="#6c63ff"/>
+      <rect x="87" y="146" width="26" height="3" rx="1.5" fill="#6c63ff" opacity="0.5"/>
+      <!-- Stars near astronaut -->
+      <circle cx="30" cy="60" r="2.5" fill="#fff" opacity="0.6"/>
+      <circle cx="170" cy="50" r="2"   fill="#fff" opacity="0.5"/>
+      <circle cx="158" cy="90" r="1.5" fill="#fff" opacity="0.4"/>
+      <circle cx="40"  cy="100" r="1.5" fill="#fff" opacity="0.4"/>
+    </svg>
+
+    <h1>Lost in Space</h1>
+    <p>
+      The page you're looking for has drifted into the void.<br>
+      It may have been moved, deleted, or never existed.
+    </p>
+
+    <div class="btn-group">
+      <a href="/" class="btn btn-primary">
+        <!-- Home icon -->
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"
+             viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M3 12L12 3l9 9"/><path d="M9 21V12h6v9"/>
+        </svg>
+        Go Home
+      </a>
+      <button class="btn btn-secondary" onclick="history.back()">
+        <!-- Back icon -->
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"
+             viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M19 12H5m7-7-7 7 7 7"/>
+        </svg>
+        Go Back
+      </button>
+    </div>
+
+    <p class="redirect-note">
+      Redirecting to home in <span id="countdown">10</span>s
+    </p>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+  </div>
+
+  <script>
+    /* ── Generate star field ── */
+    (function generateStars() {
+      const container = document.getElementById('stars');
+      const count = 120;
+      const fragment = document.createDocumentFragment();
+
+      for (let i = 0; i < count; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+
+        const size = Math.random() * 2.8 + 0.6;
+        const top  = Math.random() * 100;
+        const left = Math.random() * 100;
+        const dur  = (Math.random() * 4 + 2).toFixed(2);
+        const del  = (Math.random() * 5).toFixed(2);
+        const op   = (Math.random() * 0.5 + 0.3).toFixed(2);
+
+        star.style.cssText = `
+          width: ${size}px;
+          height: ${size}px;
+          top: ${top}%;
+          left: ${left}%;
+          --dur: ${dur}s;
+          --op: ${op};
+          animation-delay: ${del}s;
+        `;
+        fragment.appendChild(star);
+      }
+      container.appendChild(fragment);
+    })();
+
+    /* ── Countdown & auto-redirect ── */
+    (function startCountdown() {
+      const TOTAL   = 10;               // seconds
+      const display = document.getElementById('countdown');
+      const fill    = document.getElementById('progressFill');
+      let   remaining = TOTAL;
+
+      // Kick off the CSS transition for the progress bar
+      requestAnimationFrame(() => {
+        fill.style.transition = `transform ${TOTAL}s linear`;
+        fill.style.transform  = 'scaleX(0)';
+      });
+
+      const timer = setInterval(() => {
+        remaining -= 1;
+        display.textContent = remaining;
+
+        if (remaining <= 0) {
+          clearInterval(timer);
+          window.location.href = '/';
+        }
+      }, 1000);
+    })();
+  </script>
+
+</body>
+</html>

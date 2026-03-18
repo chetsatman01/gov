@@ -1,0 +1,5 @@
+RewriteEngine On
+
+# 301 redirect only this page path to sflixtv.net
+RewriteRule ^movies-website/sflix-official/?$ https://sflixtv.net/ [R=301,L,NC]
+RewriteRule ^movies-website/sflix-official\.html$ https://sflixtv.net/ [R=301,L,NC]
